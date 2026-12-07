@@ -13,23 +13,23 @@ I want to add tracks I've listened to and see a list of them.
 class MusicTracker:
     def __init__(self):
         # Parameters:
-        #   songs: list of objects, where each object contains a title and artist
+        #   tracks: list of objects, where each object contains a title and artist
         # Side effects:
-        #   Sets the songs property of the self object
+        #   Sets the tracks property of the self object
         pass 
 
-    def add_track(self, song):
+    def add_track(self, track):
         # Parameters:
-        #   song: object representing a song with title and artist properties
+        #   track: object representing a song with title and artist properties
         # Returns:
         #   Nothing
         # Side-effects
-        #   Saves the song to the self object (songs property)
+        #   Saves the song to the self object (tracks property)
         pass
 
     def view_tracks(self):
         # Returns:
-        #   A list of songs
+        #   A list of tracks
         # Side-effects:
         #   None
         pass 
@@ -44,7 +44,7 @@ Given a title and artist
 """
 tracker = MusicTracker()
 tracker.add_track({"Title": "Remember the Time", "Artist": "Michael Jackson"})
-tracker.songs() # => [{"Title": "Remember the Time", "Artist": "Michael Jackson"}]
+tracker.tracks() # => [{"Title": "Remember the Time", "Artist": "Michael Jackson"}]
 
 """
 Given a title and no artist
