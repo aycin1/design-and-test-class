@@ -43,31 +43,31 @@ Given a title and artist
 #add_track adds the song to the songs property
 """
 tracker = MusicTracker()
-tracker.add_track({title: "Remember the Time", artist: "Michael Jackson"})
-tracker.songs() # => [{title: "Remember the Time", artist: "Michael Jackson"}]
+tracker.add_track({"Title": "Remember the Time", "Artist": "Michael Jackson"})
+tracker.songs() # => [{"Title": "Remember the Time", "Artist": "Michael Jackson"}]
 
 """
 Given a title and no artist
 #add_track raises an exception
 """
 tracker = MusicTracker()
-tracker.add_track({title: "Remember the Time", artist: ""}) # raises an error with the message "You must include an artist."
+tracker.add_track({"Title": "Remember the Time", "Artist": ""}) # raises an error with the message "You must include an artist."
 
 """
 Given an artist and no title
 #add_track raises an exception
 """
 tracker = MusicTracker()
-tracker.add_track({title: "", artist: "Michael Jackson"}) # raises an error with the message "You must include a title."
+tracker.add_track({"Title": "", "Artist": "Michael Jackson"}) # raises an error with the message "You must include a title."
 
 """
 Given tracks property is populated
 #view_tracks returns a list of songs
 """
 tracker = MusicTracker()
-tracker.add_track({title: "Remember the Time", artist: "Michael Jackson"})
-tracker.add_track({title: "Perfect Man", artist: "Destiny's Child"})
-tracker.add_track({title: "It Takes A Fool", artist: "Jalen Ngonda"})
+tracker.add_track({"Title": "Remember the Time", "Artist": "Michael Jackson"})
+tracker.add_track({"Title": "Perfect Man", "Artist": "Destiny's Child"})
+tracker.add_track({"Title": "It Takes A Fool", "Artist": "Jalen Ngonda"})
 tracker.view_tracks() # => ["Remember the Time by Michael Jackson", "Perfect Man by Destiny's Child", "It Takes A Fool by Jalen Ngonda"]
 
 """
@@ -90,8 +90,8 @@ Given a title and artist
 """
 def test_add_track_with_populated_song_adds_to_property():
     tracker = MusicTracker()
-    tracker.add_track({title: "Remember the Time", artist: "Michael Jackson"})
-    assert tracker.songs() == [{title: "Remember the Time", artist: "Michael Jackson"}]
+    tracker.add_track({"Title": "Remember the Time", "Artist": "Michael Jackson"})
+    assert tracker.tracks == [{"Title": "Remember the Time", "Artist": "Michael Jackson"}]
 
 """
 Given a title and no artist
@@ -100,7 +100,7 @@ Given a title and no artist
 def test_add_track_with_no_artist_raises_exception():
     tracker = MusicTracker()
     with pytest.raises(Exception) as e:
-        tracker.add_track({title: "Remember the Time", artist: ""}) 
+        tracker.add_track({"Title": "Remember the Time", "Artist": ""}) 
         
     assert str(e.value) == "You must include an artist."
 
@@ -111,7 +111,7 @@ Given an artist and no title
 def test_add_track_with_no_title_raises_exception():
     tracker = MusicTracker()
     with pytest.raises(Exception) as e:
-        tracker.add_track({title: "", artist: "Michael Jackson"})
+        tracker.add_track({"Title": "", "Artist": "Michael Jackson"})
     
     assert str(e.value) == "You must include a title."
 
@@ -121,9 +121,9 @@ Given tracks property is populated
 """
 def test_view_tracks_with_populated_tracks_property():
     tracker = MusicTracker()
-    tracker.add_track({title: "Remember the Time", artist: "Michael Jackson"})
-    tracker.add_track({title: "Perfect Man", artist: "Destiny's Child"})
-    tracker.add_track({title: "It Takes A Fool", artist: "Jalen Ngonda"})
+    tracker.add_track({"Title": "Remember the Time", "Artist": "Michael Jackson"})
+    tracker.add_track({"Title": "Perfect Man", "Artist": "Destiny's Child"})
+    tracker.add_track({"Title": "It Takes A Fool", "Artist": "Jalen Ngonda"})
     assert tracker.view_tracks() == ["Remember the Time by Michael Jackson", "Perfect Man by Destiny's Child", "It Takes A Fool by Jalen Ngonda"]
 
 """
